@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎓 Đề Cương Tiếng Anh</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0d14;
+  --ink2: #141926;
+  --ink3: #1e2538;
+  --surface: #252d45;
+  --lime: #c8f135;
+  --lime2: #a8d41a;
+  --cyan: #00d4ff;
+  --coral: #ff6b6b;
+  --gold: #ffd166;
+  --muted: #7a87a8;
+  --text: #e8edf8;
+  --text2: #b0bcd8;
+  --radius: 14px;
+  --ff: 'Lexend', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--ff);
+  background: var(--ink);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND GRID ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(200,241,53,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(200,241,53,.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── GLOWS ── */
+.glow-top {
+  position: fixed; top: -150px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(0,212,255,.12) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative; z-index: 10;
+  padding: 28px 24px 20px;
+  text-align: center;
+  border-bottom: 1px solid rgba(0,212,255,.12);
+}
+
+.badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  background: rgba(0,212,255,.1);
+  border: 1px solid rgba(0,212,255,.25);
+  padding: 4px 14px;
+  border-radius: 99px;
+  margin-bottom: 14px;
+}
+
+h1 {
+  font-size: clamp(26px, 5vw, 46px);
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  color: var(--text);
+}
+
+h1 span { color: var(--cyan); }
+
+.sub {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 300;
+}
+
+/* ── NAV TABS ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; gap: 0;
+  background: rgba(10,13,20,.9);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0,212,255,.1);
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  padding: 14px 18px;
+  font-family: var(--ff);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .2s;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.nav-tab:hover { color: var(--text2); }
+.nav-tab.active { color: var(--cyan); border-bottom-color: var(--cyan); }
+
+/* ── STATS BAR ── */
+.stats-bar {
+  display: flex; gap: 10px; flex-wrap: wrap;
+  padding: 12px 20px;
+  background: var(--ink2);
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  position: relative; z-index: 1;
+}
+
+.stat-pill {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--ink3);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--mono);
+}
+.stat-pill .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.d-lime { background: var(--lime); }
+.d-coral { background: var(--coral); }
+.d-cyan { background: var(--cyan); }
+.d-gold { background: var(--gold); }
+
+.progress-outer {
+  flex: 1; min-width: 100px;
+  height: 5px; background: var(--ink3);
+  border-radius: 99px; overflow: hidden;
+  align-self: center;
+}
+.progress-inner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--cyan), var(--lime));
+  border-radius: 99px;
+  transition: width .5s ease;
+  width: 0%;
+}
+
+/* ── QUIZ MODE ── */
+#mode-quiz { display: block; }
+
+.unit-section {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  position: relative; z-index: 1;
+}
+.unit-label {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 18px;
+}
+.unit-label h2 {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.unit-label hr { flex: 1; border: none; border-top: 1px dashed rgba(0,212,255,.15); }
+
+.q-card {
+  background: var(--ink2);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  transition: border-color .2s;
+  animation: fadeUp .25s ease both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.q-card:hover { border-color: rgba(0,212,255,.15); }
+
+.q-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.q-num {
+  min-width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(0,212,255,.12);
+  border: 1px solid rgba(0,212,255,.2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px; font-weight: 700;
+  color: var(--cyan); flex-shrink: 0;
+}
+.q-text { font-size: 14px; font-weight: 500; line-height: 1.6; padding-top: 4px; }
+
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+@media(max-width: 520px) { .options { grid-template-columns: 1fr; } }
+
+.opt-btn {
+  display: flex; align-items: center; gap: 9px;
+  background: var(--ink3);
+  border: 1.5px solid rgba(255,255,255,.07);
+  border-radius: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-family: var(--ff);
+  font-size: 13px;
+  color: var(--text);
+  text-align: left;
+  transition: all .15s;
+}
+.opt-btn:hover:not(:disabled) {
+  border-color: rgba(0,212,255,.4);
+  background: rgba(0,212,255,.06);
+}
+.opt-letter {
+  min-width: 24px; height: 24px;
+  border-radius: 6px;
+  background: rgba(255,255,255,.06);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--mono);
+  font-size: 10px; font-weight: 700;
+  color: var(--muted); flex-shrink: 0;
+  transition: all .15s;
+}
+.opt-btn:hover:not(:disabled) .opt-letter { background: var(--cyan); color: var(--ink); }
+.opt-btn.correct { border-color: var(--lime); background: rgba(200,241,53,.08); }
+.opt-btn.correct .opt-letter { background: var(--lime); color: var(--ink); }
+.opt-btn.wrong { border-color: var(--coral); background: rgba(255,107,107,.08); }
+.opt-btn.wrong .opt-letter { background: var(--coral); color: #fff; }
+.opt-btn.reveal { border-color: rgba(200,241,53,.4); background: rgba(200,241,53,.04); opacity: .6; }
+.opt-btn.reveal .opt-letter { background: rgba(200,241,53,.3); color: var(--lime); }
+.opt-btn:disabled { cursor: default; }
+
+.explanation {
+  display: none;
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(200,241,53,.06);
+  border-left: 3px solid var(--lime);
+  border-radius: 0 8px 8px 0;
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--text2);
+  animation: fadeUp .2s ease;
+}
+.explanation.show { display: block; }
+.explanation strong { color: var(--cyan); }
+
+.result-badge { display: none; margin-top: 8px; font-size: 12px; font-weight: 700; }
+.result-badge.ok { display: block; color: var(--lime); }
+.result-badge.err { display: block; color: var(--coral); }
+
+/* ── SCORE SECTION ── */
+#scoreSection {
+  display: none;
+  max-width: 600px; margin: 0 auto 60px;
+  padding: 0 16px;
+  position: relative; z-index: 1;
+}
+.score-card {
+  background: var(--ink2);
+  border: 1px solid rgba(0,212,255,.2);
+  border-radius: 22px;
+  padding: 40px 32px;
+  text-align: center;
+}
+.score-emoji { font-size: 64px; margin-bottom: 16px; display: block; animation: pop .5s ease; }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.1); } to { transform: scale(1); } }
+.score-num {
+  font-size: 72px;
+  font-weight: 900;
+  font-family: var(--mono);
+  letter-spacing: -3px;
+  background: linear-gradient(135deg, var(--cyan), var(--lime));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+.score-pct { font-size: 18px; font-weight: 700; color: var(--muted); margin: 8px 0 20px; }
+.score-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 24px; }
+.score-stat {
+  background: var(--ink3);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 12px;
+  padding: 14px 8px;
+}
+.score-stat .val { font-size: 26px; font-weight: 900; font-family: var(--mono); }
+.score-stat .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+.vl { color: var(--lime); } .vc { color: var(--coral); } .vb { color: var(--cyan); }
+
+.btn-restart {
+  background: var(--cyan);
+  color: var(--ink);
+  border: none;
+  border-radius: 12px;
+  padding: 13px 32px;
+  font-family: var(--ff);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+}
+.btn-restart:hover { background: var(--lime); transform: translateY(-2px); }
+
+/* ── SUBMIT ── */
+.submit-wrap {
+  max-width: 900px; margin: 0 auto 40px;
+  padding: 0 16px;
+  text-align: center;
+  position: relative; z-index: 1;
+}
+.btn-submit {
+  background: var(--cyan);
+  color: var(--ink);
+  border: none;
+  border-radius: 14px;
+  padding: 15px 44px;
+  font-family: var(--ff);
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 4px 28px rgba(0,212,255,.2);
+}
+.btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 40px rgba(0,212,255,.4); }
+
+/* ── VERBS MODE ── */
+#mode-verbs { display: none; padding-bottom: 60px; }
+
+.verbs-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 16px;
+  position: relative; z-index: 1;
+}
+
+.verbs-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .verbs-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.verbs-table-wrapper {
+  background: var(--ink2);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.verbs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.verbs-table th, .verbs-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+}
+
+.verbs-table th {
+  background: rgba(0,212,255,.1);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.verbs-table tr:last-child td { border-bottom: none; }
+.verbs-table tr:hover { background: rgba(255,255,255,.03); }
+
+.verbs-table td { color: var(--text); font-weight: 500; }
+.verbs-table td:first-child { color: var(--lime); font-family: var(--mono); font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="glow-top"></div>
+
+<header>
+  <div class="badge">✦ Ôn Tập Tổng Hợp</div>
+  <h1>Đề Cương <span>Tiếng Anh</span></h1>
+  <p class="sub">Bài tập trắc nghiệm Unit 6, 7, 8 & 9</p>
+</header>
+
+<div class="nav">
+  <button class="nav-tab active" onclick="switchTab('quiz', this)">📝 Trắc nghiệm</button>
+  <button class="nav-tab" onclick="switchTab('verbs', this)">📚 Động từ bất quy tắc</button>
+</div>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat-pill"><div class="dot d-cyan"></div><span id="statAnswered">0</span>&nbsp;/&nbsp;<span id="statTotal">0</span></div>
+  <div class="stat-pill"><div class="dot d-lime"></div><span id="statCorrect">0</span> đúng</div>
+  <div class="stat-pill"><div class="dot d-coral"></div><span id="statWrong">0</span> sai</div>
+  <div class="progress-outer"><div class="progress-inner" id="progressBar"></div></div>
+  <button class="btn-submit" onclick="submitQuiz()" id="submitBtn">🎯 Nộp bài</button>
+</div>
+
+<!-- ══════════════ QUIZ MODE ══════════════ -->
+<div id="mode-quiz">
+  <div id="quizContainer"></div>
+  <div id="scoreSection">
+    <div class="score-card">
+      <span class="score-emoji" id="scoreEmoji">🏆</span>
+      <div class="score-num" id="scoreNum">0</div>
+      <div class="score-pct" id="scorePct">0% chính xác</div>
+      <div class="score-grid">
+        <div class="score-stat"><div class="val vl" id="scCorrect">0</div><div class="lbl">✅ Đúng</div></div>
+        <div class="score-stat"><div class="val vc" id="scWrong">0</div><div class="lbl">❌ Sai</div></div>
+        <div class="score-stat"><div class="val vb" id="scSkipped">0</div><div class="lbl">⏭️ Bỏ qua</div></div>
+      </div>
+      <button class="btn-restart" onclick="restartQuiz()">🔄 Làm lại từ đầu</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ VERBS MODE ══════════════ -->
+<div id="mode-verbs">
+  <div class="verbs-container">
+    <div class="unit-label"><h2>Động từ bất quy tắc</h2><hr></div>
+    <div class="verbs-grid">
+      <div class="verbs-table-wrapper">
+        <table class="verbs-table">
+          <thead>
+            <tr><th>Base form</th><th>Past simple</th><th>Past participle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>be</td><td>was/were</td><td>been</td></tr>
+            <tr><td>become</td><td>became</td><td>become</td></tr>
+            <tr><td>begin</td><td>began</td><td>begun</td></tr>
+            <tr><td>bend</td><td>bent</td><td>bent</td></tr>
+            <tr><td>bite</td><td>bit</td><td>bitten</td></tr>
+            <tr><td>blow</td><td>blew</td><td>blown</td></tr>
+            <tr><td>break</td><td>broke</td><td>broken</td></tr>
+            <tr><td>bring</td><td>brought</td><td>brought</td></tr>
+            <tr><td>build</td><td>built</td><td>built</td></tr>
+            <tr><td>burn</td><td>burned / burnt</td><td>burned / burnt</td></tr>
+            <tr><td>buy</td><td>bought</td><td>bought</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>can</td><td>could</td><td>been able to</td></tr>
+            <tr><td>catch</td><td>caught</td><td>caught</td></tr>
+            <tr><td>choose</td><td>chose</td><td>chosen</td></tr>
+            <tr><td>come</td><td>came</td><td>come</td></tr>
+            <tr><td>cost</td><td>cost</td><td>cost</td></tr>
+            <tr><td>cut</td><td>cut</td><td>cut</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>do</td><td>did</td><td>done</td></tr>
+            <tr><td>draw</td><td>drew</td><td>drawn</td></tr>
+            <tr><td>drink</td><td>drank</td><td>drunk</td></tr>
+            <tr><td>drive</td><td>drove</td><td>driven</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>eat</td><td>ate</td><td>eaten</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>fall</td><td>fell</td><td>fallen</td></tr>
+            <tr><td>feel</td><td>felt</td><td>felt</td></tr>
+            <tr><td>fight</td><td>fought</td><td>fought</td></tr>
+            <tr><td>find</td><td>found</td><td>found</td></tr>
+            <tr><td>fly</td><td>flew</td><td>flown</td></tr>
+            <tr><td>forget</td><td>forgot</td><td>forgotten</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>get</td><td>got</td><td>got</td></tr>
+            <tr><td>give</td><td>gave</td><td>given</td></tr>
+            <tr><td>go</td><td>went</td><td>gone</td></tr>
+            <tr><td>grow</td><td>grew</td><td>grown</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>hang</td><td>hung</td><td>hung</td></tr>
+            <tr><td>have</td><td>had</td><td>had</td></tr>
+            <tr><td>hear</td><td>heard</td><td>heard</td></tr>
+            <tr><td>hide</td><td>hid</td><td>hidden</td></tr>
+            <tr><td>hit</td><td>hit</td><td>hit</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>keep</td><td>kept</td><td>kept</td></tr>
+            <tr><td>know</td><td>knew</td><td>known</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>lay</td><td>laid</td><td>laid</td></tr>
+            <tr><td>lead</td><td>led</td><td>led</td></tr>
+            <tr><td>learn</td><td>learned / learnt</td><td>learned / learnt</td></tr>
+            <tr><td>leave</td><td>left</td><td>left</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="verbs-table-wrapper">
+        <table class="verbs-table">
+          <thead>
+            <tr><th>Base form</th><th>Past simple</th><th>Past participle</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>lend</td><td>lent</td><td>lent</td></tr>
+            <tr><td>lose</td><td>lost</td><td>lost</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>make</td><td>made</td><td>made</td></tr>
+            <tr><td>mean</td><td>meant</td><td>meant</td></tr>
+            <tr><td>meet</td><td>met</td><td>met</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>overcome</td><td>overcame</td><td>overcome</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>pay</td><td>paid</td><td>paid</td></tr>
+            <tr><td>put</td><td>put</td><td>put</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>read</td><td>read</td><td>read</td></tr>
+            <tr><td>ride</td><td>rode</td><td>ridden</td></tr>
+            <tr><td>ring</td><td>rang</td><td>rung</td></tr>
+            <tr><td>run</td><td>ran</td><td>run</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>say</td><td>said</td><td>said</td></tr>
+            <tr><td>see</td><td>saw</td><td>seen</td></tr>
+            <tr><td>sell</td><td>sold</td><td>sold</td></tr>
+            <tr><td>send</td><td>sent</td><td>sent</td></tr>
+            <tr><td>set</td><td>set</td><td>set</td></tr>
+            <tr><td>shake</td><td>shook</td><td>shaken</td></tr>
+            <tr><td>shine</td><td>shone</td><td>shone</td></tr>
+            <tr><td>shoot</td><td>shot</td><td>shot</td></tr>
+            <tr><td>show</td><td>showed</td><td>shown / showed</td></tr>
+            <tr><td>shut</td><td>shut</td><td>shut</td></tr>
+            <tr><td>sing</td><td>sang</td><td>sung</td></tr>
+            <tr><td>sink</td><td>sank</td><td>sunk</td></tr>
+            <tr><td>sit</td><td>sat</td><td>sat</td></tr>
+            <tr><td>sleep</td><td>slept</td><td>slept</td></tr>
+            <tr><td>smell</td><td>smelled / smelt</td><td>smelled / smelt</td></tr>
+            <tr><td>speak</td><td>spoke</td><td>spoken</td></tr>
+            <tr><td>spell</td><td>spelled / spelt</td><td>spelled / spelt</td></tr>
+            <tr><td>spend</td><td>spent</td><td>spent</td></tr>
+            <tr><td>spill</td><td>spilled / spilt</td><td>spilled / spilt</td></tr>
+            <tr><td>stand</td><td>stood</td><td>stood</td></tr>
+            <tr><td>steal</td><td>stole</td><td>stolen</td></tr>
+            <tr><td>swim</td><td>swam</td><td>swum</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>take</td><td>took</td><td>taken</td></tr>
+            <tr><td>teach</td><td>taught</td><td>taught</td></tr>
+            <tr><td>tell</td><td>told</td><td>told</td></tr>
+            <tr><td>think</td><td>thought</td><td>thought</td></tr>
+            <tr><td>throw</td><td>threw</td><td>thrown</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>understand</td><td>understood</td><td>understood</td></tr>
+            <tr><td colspan="3" style="height:10px; padding:0;"></td></tr>
+            <tr><td>wake</td><td>woke</td><td>woken</td></tr>
+            <tr><td>wear</td><td>wore</td><td>worn</td></tr>
+            <tr><td>win</td><td>won</td><td>won</td></tr>
+            <tr><td>write</td><td>wrote</td><td>written</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════
+// DATA FOR QUIZ
+// ═══════════════════════════════════════════
+const QUIZ_QUESTIONS = [
+  {u:6, q:"I ………… an awful film on TV last night.", o:["watch", "watches", "am watching", "watched"], a:3, vi:"", ex:"Last night là dấu hiệu của thì quá khứ đơn (Past Simple)."},
+  {u:6, q:"She ………… to get closer to the monkeys in the zoo.", o:["wanted", "studied", "saw", "ate"], a:0, vi:"", ex:"Wanted to do something: muốn làm gì đó."},
+  {u:6, q:"My brother ………… biology at university.", o:["watched", "stopped", "studied", "travelled"], a:2, vi:"", ex:"Study biology: học môn sinh học."},
+  {u:6, q:"The rain ………… after lunch.", o:["stopped", "caused", "lived", "waited"], a:0, vi:"", ex:"The rain stopped: cơn mưa đã tạnh."},
+  {u:6, q:"………… look most similar to humans.", o:["Bears", "Whales", "Gorillas", "Bees"], a:2, vi:"", ex:"Gorillas (khỉ đột) có hình dáng gần giống con người nhất trong các lựa chọn."},
+  {u:6, q:"………… have the longest necks.", o:["Wolves", "Giraffes", "Dolphins", "Spiders"], a:1, vi:"", ex:"Giraffes (hươu cao cổ) có chiếc cổ dài nhất."},
+  {u:6, q:"………… are the only insects that make food humans can eat.", o:["Bees", "Butterflies", "Spiders", "Snakes"], a:0, vi:"", ex:"Bees (loài ong) làm ra mật ong (honey) mà con người có thể ăn được."},
+  {u:6, q:"It isn’t unusual to swim with ………… on holiday.", o:["sharks", "whales", "dolphins", "crocodiles"], a:2, vi:"", ex:"Dolphins (cá heo) thường thân thiện và bơi cùng con người trong các kỳ nghỉ."},
+  {u:6, q:"Some ………… are longer than a school bus!", o:["spiders", "frogs", "snakes", "monkeys"], a:2, vi:"", ex:"Một số loài rắn (snakes) khổng lồ có thể dài hơn cả một chiếc xe buýt."},
+  {u:6, q:"An eagle’s ………… can be as wide as two metres.", o:["foot", "wing", "paw", "eyes"], a:1, vi:"", ex:"Wing (cánh) của đại bàng có sải cánh rất rộng."},
+  {u:6, q:"Monkeys use their ………… to hold onto trees.", o:["ears", "eyes", "foot", "tails"], a:3, vi:"", ex:"Tails (cái đuôi) được loài khỉ sử dụng để đu bám trên cây."},
+  {u:6, q:"Crocodiles have between 60 and 72 ………… .", o:["teeth", "feet", "eyes", "ears"], a:0, vi:"", ex:"Cá sấu có rất nhiều răng (teeth)."},
+  {u:6, q:"We ………… a taxi from the airport with another couple.", o:["visited", "shared", "chatted", "returned"], a:1, vi:"", ex:"Share a taxi: đi chung taxi."},
+  {u:6, q:"She ………… an explorer from Egypt.", o:["chatted", "married", "shared", "returned"], a:1, vi:"", ex:"Marry someone: kết hôn với ai đó."},
+  {u:6, q:"I phoned you ………… .", o:["ago two hours", "two ago hours", "hours two ago", "two hours ago"], a:3, vi:"", ex:"Cấu trúc thời gian + ago: two hours ago (2 tiếng trước)."},
+  {u:6, q:"Look at the beautiful wings on that ………… .", o:["tiger", "butterfly", "hippo", "bear"], a:1, vi:"", ex:"Butterfly (con bướm) có đôi cánh (wings) tuyệt đẹp."},
+  {u:6, q:"A small orange ………… jumped in front of me.", o:["monkey", "dolphin", "spider", "shark"], a:0, vi:"", ex:"Monkey (con khỉ) có thể nhảy (jumped)."},
+  {u:6, q:"Spiders have eight ………… .", o:["tails", "legs", "ears", "eyes"], a:1, vi:"", ex:"Spiders (nhện) có 8 cái chân (legs)."},
+  {u:6, q:"Bears walk on their four ………… and only stand sometimes.", o:["tails", "eyes", "ears", "paws"], a:3, vi:"", ex:"Paws: bàn chân (của động vật như gấu, chó, mèo)."},
+  {u:6, q:"Help! There’s a ………… in the bath! Use that cup to get it out.", o:["crocodile", "shark", "gorilla", "spider"], a:3, vi:"", ex:"Spider (con nhện) thường xuất hiện trong nhà/phòng tắm."},
+  {u:6, q:"She………… at film club last weekend.", o:["wasn’t", "weren’t", "could", "couldn’t"], a:0, vi:"", ex:"Last weekend -> quá khứ đơn với to-be, chủ ngữ She dùng was/wasn't."},
+  {u:6, q:"Watch out! There’s a bike coming straight ………… you.", o:["over", "through", "towards", "out of"], a:2, vi:"", ex:"Towards you: hướng về phía bạn."},
+  {u:6, q:"I want to fly………… London at night and see the lights.", o:["over", "through", "towards", "out of"], a:0, vi:"", ex:"Fly over: bay lượn bên trên (thành phố)."},
+  {u:6, q:"She’s a ………… for an online magazine.", o:["soldier", "journalist", "scientist", "pilot"], a:1, vi:"", ex:"Journalist (nhà báo) làm việc cho tạp chí trực tuyến (online magazine)."},
+  {u:6, q:"You have to be good at biology, physics and chemistry if you want to be a…………", o:["soldier", "pilot", "scientist", "waiter"], a:2, vi:"", ex:"Scientist (nhà khoa học) cần giỏi sinh, lý, hóa."},
+  {u:6, q:"We live in a town near the sea, and most of the men work as…………", o:["waiter", "soldier", "pilot", "fishermen"], a:3, vi:"", ex:"Gần biển (near the sea) nên làm nghề ngư dân (fishermen)."},
+  {u:6, q:"There’s a busy road outside our house and cars drive………… all night.", o:["into", "along", "away from", "past"], a:3, vi:"", ex:"Drive past: lái xe ngang qua."},
+  {u:6, q:"My sister is an excellent………… she raced her yacht in the 2012 Olympics.", o:["sailor", "explorer", "journalist", "waitress"], a:0, vi:"", ex:"Sailor: thủy thủ / người đua thuyền buồm (yacht)."},
+  {u:6, q:"The animals are scared – they’re running………… that tiger.", o:["out of", "away from", "towards", "through"], a:1, vi:"", ex:"Run away from: chạy trốn khỏi (ai/con gì)."},
+  {u:6, q:"Two days ago, I ………… to see a doctor to check my back.", o:["visited", "watched", "went", "thoughts"], a:2, vi:"", ex:"Go to see a doctor -> quá khứ là went to see a doctor."},
+  {u:7, q:"The Wright brother………… the first plane in 1905", o:["built", "build", "building", "builds"], a:0, vi:"", ex:"In 1905 -> quá khứ đơn: built."},
+  {u:7, q:"My uncle………… me how to ride a bike when I was 5.", o:["teaches", "teaching", "taught", "teach"], a:2, vi:"", ex:"When I was 5 -> quá khứ đơn: taught."},
+  {u:7, q:"Yesterday morning, I ………… a wallet on the train.", o:["bought", "found", "began", "did"], a:1, vi:"", ex:"Found: tìm thấy một chiếc ví."},
+  {u:7, q:"Last weekend my cousin Lewis………… to stay with us.", o:["took", "spent", "saw", "came"], a:3, vi:"", ex:"Came to stay with us: đến ở với chúng tôi."},
+  {u:7, q:"When I was in London, I ………… Buckingham Palace and the usual famous places.", o:["came", "saw", "bought", "took"], a:1, vi:"", ex:"Saw Buckingham Palace: đã thấy / tham quan Cung điện."},
+  {u:7, q:"Turn on your ………… so that I can see you.", o:["headphones", "mouse", "webcam", "printer"], a:2, vi:"", ex:"Webcam: camera để nhìn thấy nhau."},
+  {u:7, q:"I can’t find my………… and all of my homework is on it!", o:["memory stick", "speaker", "keyboard", "mouse"], a:0, vi:"", ex:"Memory stick: USB / thẻ nhớ dùng để lưu bài tập."},
+  {u:7, q:"Use your………… to right-click on the image.", o:["speaker", "tablet", "keyboard", "mouse"], a:3, vi:"", ex:"Mouse: chuột dùng để click phải (right-click)."},
+  {u:7, q:"That’s a terrible photo of me! Please………… it!", o:["delete", "download", "upload", "print"], a:0, vi:"", ex:"Delete it: xóa bức ảnh đó đi."},
+  {u:7, q:"Do you want to………… in colous or black and white?", o:["post", "print", "enter", "download"], a:1, vi:"", ex:"Print in colours: in màu."},
+  {u:7, q:"You have to ………… the password to get Wi-fi in the coffee shop.", o:["download", "upload", "delete", "enter"], a:3, vi:"", ex:"Enter the password: nhập mật khẩu."},
+  {u:7, q:"Please don’t ………… a comment of my Facebook page.", o:["post", "enter", "print", "delete"], a:0, vi:"", ex:"Post a comment: đăng bình luận."},
+  {u:7, q:"My computer………… down yesterday. I have to buy a new one.", o:["shut", "turned", "broke", "fell"], a:2, vi:"", ex:"Broke down: bị hỏng (máy móc)."},
+  {u:7, q:"Press “SAVE” before you log…………", o:["on", "off", "down", "in"], a:1, vi:"", ex:"Log off: đăng xuất."},
+  {u:7, q:"Where can I ………… in the printer?.", o:["plug", "scan", "type", "come"], a:0, vi:"", ex:"Plug in: cắm điện."},
+  {u:7, q:"Please turn ………… the speakers a bit! They are very loud.", o:["down", "off", "up", "on"], a:0, vi:"", ex:"Turn down: vặn nhỏ âm lượng."},
+  {u:7, q:"I never remember to back………… my homework.", o:["in", "down", "up", "to"], a:2, vi:"", ex:"Back up: sao lưu dữ liệu."},
+  {u:7, q:"He posts comments on that internet………… every day.", o:["media", "forum", "account", "access"], a:1, vi:"", ex:"Internet forum: diễn đàn trên mạng."},
+  {u:7, q:"She used a different password for her Twitter…………", o:["forum", "media", "page", "account"], a:3, vi:"", ex:"Twitter account: tài khoản Twitter."},
+  {u:7, q:"A story is ………… when almost everyone is talking about it.", o:["fundraising", "viral", "hard", "soft"], a:1, vi:"", ex:"Viral: lan truyền nhanh, nổi tiếng trên mạng."},
+  {u:7, q:"The school set up a ………… page to get money for a new swimming pool.", o:["fundraising", "home", "fan", "private"], a:0, vi:"", ex:"Fundraising page: trang web gây quỹ."},
+  {u:7, q:"Many people use social ………… to ask for and give advice.", o:["life", "skill", "media", "welfare"], a:2, vi:"", ex:"Social media: mạng xã hội."},
+  {u:7, q:"Back………… your work in case you lose your memory stick.", o:["down", "up", "off", "on"], a:1, vi:"", ex:"Back up: sao lưu (bài làm)."},
+  {u:7, q:"We have to ………… down all of the computers at the end of the day.", o:["break", "turn", "shut", "take"], a:2, vi:"", ex:"Shut down: tắt máy hoàn toàn."},
+  {u:7, q:"You………… in the wrong username.", o:["plugged", "scanned", "typed", "logged"], a:2, vi:"", ex:"Type in: gõ / nhập vào."},
+  {u:7, q:"I can’t hear anything. Please turn………… the volume.", o:["up", "off", "down", "on"], a:0, vi:"", ex:"Turn up: vặn to lên."},
+  {u:7, q:"You need a password to …………", o:["log off", "plug in", "log on", "shut down"], a:2, vi:"", ex:"Log on: đăng nhập."},
+  {u:7, q:"More and more businesses use hashtag ………… to introduce new products.", o:["account", "media", "forum", "campaigns"], a:3, vi:"", ex:"Hashtag campaigns: chiến dịch dùng thẻ hashtag."},
+  {u:7, q:"She………… a famous writer in 1990.", o:["becomes", "become", "became", "becoming"], a:2, vi:"", ex:"In 1990 -> quá khứ đơn: became."},
+  {u:7, q:"He’s angry because you ………… his mobile phone.", o:["broke", "did", "fell", "made"], a:0, vi:"", ex:"Broke: làm vỡ / làm hỏng."},
+  {u:7, q:"I need a ………… for my mobile phone – the battery is really low.", o:["keyboard", "charger", "tablet", "webcam"], a:1, vi:"", ex:"Charger: cục sạc."},
+  {u:7, q:"Does this computer have ………… ? I want to listen to the pronunciation.", o:["speakers", "router", "mouse", "charger"], a:0, vi:"", ex:"Speakers: loa để nghe."},
+  {u:7, q:"I can’t find this Russian letter on my …………", o:["mouse", "keyboard", "speakers", "memory stick"], a:1, vi:"", ex:"Keyboard: bàn phím (để tìm chữ cái)."},
+  {u:7, q:"You have to use the ………. in the library if you want colour documents.", o:["mouse", "printer", "speakers", "keyboard"], a:1, vi:"", ex:"Printer: máy in."},
+  {u:7, q:"Press “……….” if you don’t want to keep your work.", o:["Scan", "Print", "Connect to", "Delete"], a:3, vi:"", ex:"Delete: xóa đi."},
+  {u:7, q:"Click on the Wi-Fi icon to ………. the wireless network.", o:["surf", "upload", "connect to", "scan"], a:2, vi:"", ex:"Connect to: kết nối tới mạng Wi-Fi."},
+  {u:7, q:"You should ………. the internet to find the best language-learning websites for you.", o:["scan", "surf", "connect to", "download"], a:1, vi:"", ex:"Surf the internet: lướt mạng."},
+  {u:7, q:"He wants to ………. a video to the class Facebook page.", o:["upload", "delete", "surf", "scan"], a:0, vi:"", ex:"Upload a video: đăng / tải video lên."},
+  {u:7, q:"You can ……… your documents with the printer.", o:["print", "download", "upload", "delete"], a:0, vi:"", ex:"Print your documents: in tài liệu."},
+  {u:8, q:"I ………. a beginner’s course in French next month.", o:["starts", "am going to start", "is going to start", "starting"], a:1, vi:"", ex:"Next month -> tương lai gần: am going to start."},
+  {u:8, q:"Next year, my parents ………. a new house in the city.", o:["is going to buy", "bought", "are going to buy", "buy"], a:2, vi:"", ex:"Next year + my parents (số nhiều) -> are going to buy."},
+  {u:8, q:"Do you want to ………. cycling this weekend?", o:["go", "do", "play", "make"], a:0, vi:"", ex:"Các môn thể thao kết thúc bằng -ing (cycling, swimming) đi với động từ 'go'."},
+  {u:8, q:"My mum ………. yoga every Monday.", o:["do", "did", "does", "is doing"], a:2, vi:"", ex:"Every Monday -> hiện tại đơn, My mum (số ít) -> does yoga."},
+  {u:8, q:"The students ……… athletics at school last summer.", o:["played", "went", "made", "did"], a:3, vi:"", ex:"Athletics (điền kinh) đi với động từ 'do', last summer -> did."},
+  {u:8, q:"You perform with lots of different types of equipment in this sport.", o:["tennis", "gymnastics", "basketball", "judo"], a:1, vi:"", ex:"Gymnastics (thể dục dụng cụ) dùng nhiều loại dụng cụ khác nhau."},
+  {u:8, q:"You can train for this sport on high walls.", o:["climbing", "swimming", "handball", "ice hockey"], a:0, vi:"", ex:"Climbing: leo núi / leo tường giả."},
+  {u:8, q:"This is a sport in the winter Olympics.", o:["ice skating", "table tennis", "tennis", "aerobics"], a:0, vi:"", ex:"Ice skating: trượt băng (môn thể thao mùa đông)."},
+  {u:8, q:"If you are good at this sport you wear a black belt.", o:["karate", "skiing", "golf", "badminton"], a:0, vi:"", ex:"Karate: môn võ (đai đen - black belt)."},
+  {u:8, q:"You hit the ball with your hands in this sport.", o:["badminton", "volleyball", "soccer", "surfing"], a:1, vi:"", ex:"Volleyball (bóng chuyền) dùng tay đánh bóng."},
+  {u:8, q:"I’m going to go to the UK ………...", o:["last year", "next year", "in the last few years", "every year"], a:1, vi:"", ex:"I'm going to go -> Tương lai gần nên dùng 'next year'."},
+  {u:8, q:"We’re going to buy a new car ………. a few days.", o:["on", "at", "in", "about"], a:2, vi:"", ex:"In a few days: trong vài ngày tới."},
+  {u:8, q:"Can you ……… handball?", o:["do", "make", "go", "play"], a:3, vi:"", ex:"Handball (bóng ném) là môn thể thao có bóng -> dùng 'play'."},
+  {u:8, q:"He ………. gymnastics when he was young.", o:["did", "played", "made", "went"], a:0, vi:"", ex:"Gymnastics đi với động từ 'do' -> quá khứ là 'did'."},
+  {u:8, q:"Do you want to ……… skateboarding in the park?", o:["go", "play", "make", "do"], a:0, vi:"", ex:"Skateboarding có đuôi -ing -> dùng 'go'."},
+  {u:8, q:"Two or four people can play this sport together.", o:["judo", "aerobics", "table tennis", "golf"], a:2, vi:"", ex:"Table tennis (bóng bàn) chơi 2 người (đơn) hoặc 4 người (đôi)."},
+  {u:8, q:"You usually play this in big green spaces:", o:["golf", "volleyball", "handball", "basketball"], a:0, vi:"", ex:"Golf chơi ở không gian xanh rộng lớn."},
+  {u:8, q:"This activity is very calm and helps you to relax:", o:["yoga", "skiing", "surfing", "karate"], a:0, vi:"", ex:"Yoga: môn tập nhẹ nhàng giúp thư giãn."},
+  {u:8, q:"You do this activity on the sea:", o:["surfing", "tennis", "badminton", "roller skating"], a:0, vi:"", ex:"Surfing: lướt sóng (trên biển)."},
+  {u:8, q:"The teacher ……… your story about leaving your homework on the bus.", o:["believe", "won’t believe", "is believing", "don’t believe"], a:1, vi:"", ex:"Won't believe: Sẽ không tin câu chuyện của bạn."},
+  {u:8, q:"Don’t worry about the barbecue – I’m sure it ……….", o:["will rain", "rains", "won’t rain", "rain"], a:2, vi:"", ex:"I'm sure it won't rain: Tôi chắc chắn trời sẽ không mưa đâu."},
+  {u:8, q:"We don’t have ………. to leave school early.", o:["information", "permission", "donation", "conversation"], a:1, vi:"", ex:"Permission: sự cho phép (để về sớm)."},
+  {u:8, q:"There is ………. about the school play on the website.", o:["treatment", "information", "explanation", "suggestion"], a:1, vi:"", ex:"Information: thông tin."},
+  {u:8, q:"She’s looking for student ………. that is close to her university.", o:["accommodation", "achievement", "discussion", "argument"], a:0, vi:"", ex:"Student accommodation: chỗ ở cho sinh viên."},
+  {u:8, q:"They had a bad ………. and didn’t talk all day.", o:["darkness", "advertisement", "accommodation", "argument"], a:3, vi:"", ex:"Argument: cuộc cãi vã."},
+  {u:8, q:"I could hear strange sounds in the ………. of the night.", o:["darkness", "rudeness", "happiness", "sadness"], a:0, vi:"", ex:"Darkness of the night: màn đêm."},
+  {u:8, q:"I don’t think I ………. tomorrow. I want to stay at home and prepare for my exam.", o:["won’t go", "will go", "go", "went"], a:1, vi:"", ex:"I don't think I will go: Tôi không nghĩ tôi sẽ đi (không dùng phủ định kép)."},
+  {u:8, q:"We complained about the ………. of the waiter.", o:["advertisement", "rudeness", "permission", "happiness"], a:1, vi:"", ex:"Rudeness: sự thô lỗ."},
+  {u:8, q:"She gave a big ………. to her favourite charity.", o:["organization", "donation", "information", "treatment"], a:1, vi:"", ex:"Donation: khoản quyên góp (cho tổ chức từ thiện - charity)."},
+  {u:8, q:"I saw a really good smartphone in an ………. on TV last night.", o:["argument", "advertisement", "information", "suggestion"], a:1, vi:"", ex:"Advertisement: quảng cáo (trên TV)."},
+  {u:8, q:"They’re having a loud ………. in the living room at the moment.", o:["fitness", "sadness", "conversation", "suggestion"], a:2, vi:"", ex:"Conversation: cuộc trò chuyện."},
+  {u:8, q:"He didn’t give us any ………. for why he was late.", o:["description", "explanation", "arrangement", "argument"], a:1, vi:"", ex:"Explanation: lời giải thích."},
+  {u:9, q:"He ………. to a different country for 4 months.", o:["have move", "have moved", "has move", "has moved"], a:3, vi:"", ex:"Chủ ngữ 'He' đi với 'has' + V3/ed (moved)."},
+  {u:9, q:"I have learnt English ………. 5 years.", o:["for", "since", "last", "few"], a:0, vi:"", ex:"For + khoảng thời gian (5 years)."},
+  {u:9, q:"My parents ……… in this city since 1997.", o:["have lived", "have moved", "has lived", "has moved"], a:0, vi:"", ex:"'My parents' số nhiều đi với 'have lived'. Since + mốc thời gian (1997)."},
+  {u:9, q:"We ………. almost every lesson in this book so far.", o:["studied", "have studied", "are studying", "study"], a:1, vi:"", ex:"So far (cho đến nay) là dấu hiệu của hiện tại hoàn thành."},
+  {u:9, q:"It’s my brother’s job to load the ………. after each meal.", o:["dishwasher", "washing machine", "cooker", "table"], a:0, vi:"", ex:"Load the dishwasher: xếp bát đĩa vào máy rửa bát."},
+  {u:9, q:"Put your old paper in the recycling …………, please.", o:["bin", "cupboard", "stool", "wardrobe"], a:0, vi:"", ex:"Recycling bin: thùng rác tái chế."},
+  {u:9, q:"Look at your hair in the ……….!", o:["mirror", "blinds", "carpet", "light"], a:0, vi:"", ex:"Mirror: cái gương (để soi tóc)."},
+  {u:9, q:"I put my clothes in the ………. when I tidy my room.", o:["bookcase", "chest of drawers", "washing machine", "sink"], a:1, vi:"", ex:"Chest of drawers: tủ ngăn kéo (đựng quần áo khi dọn phòng)."},
+  {u:9, q:"Don’t walk on the ………… in those boots.", o:["curtain", "rug", "bed", "bath"], a:1, vi:"", ex:"Rug: tấm thảm (không đi giày bẩn lên thảm)."},
+  {u:9, q:"Is your car in the ………., or did you park outside the house?", o:["loft", "basement", "garden", "garage"], a:3, vi:"", ex:"Garage: nhà để xe."},
+  {u:9, q:"We need a new sofa for the ………… .", o:["bedroom", "bathroom", "living room", "kitchen"], a:2, vi:"", ex:"Living room: phòng khách (thường đặt ghế sofa)."},
+  {u:9, q:"Please take off your shoes in the …………. before you go into any of the rooms", o:["bedroom", "hall", "loft", "study"], a:1, vi:"", ex:"Hall: sảnh/hành lang (nơi cởi giày trước khi vào phòng)."},
+  {u:9, q:"What is he cooking in the …………?", o:["kitchen", "dining room", "living room", "garage"], a:0, vi:"", ex:"Kitchen: nhà bếp (để nấu ăn)."},
+  {u:9, q:"My sister spends half an hour in the ………… every morning.", o:["bathroom", "bedroom", "loft", "basement"], a:0, vi:"", ex:"Bathroom: phòng tắm (thường mất nhiều thời gian sửa soạn buổi sáng)."},
+  {u:9, q:"…….you……..your bedroom yet?", o:["Have-tidy", "Has-tidied", "Have-tidied", "Has-tidy"], a:2, vi:"", ex:"Câu hỏi HTHT: Have + you + V3/ed (tidied)."},
+  {u:9, q:"Up to now, Mary …………. 5 books.", o:["has already wrote", "has written already", "already has wrote", "has already written"], a:3, vi:"", ex:"Has + already + V3/ed (written)."},
+  {u:9, q:"I love lying in the ………… after a long day at work.", o:["sink", "rug", "bin", "bath"], a:3, vi:"", ex:"Bath: bồn tắm (nằm thư giãn trong bồn)."},
+  {u:9, q:"Did you put my black socks in the ………… .", o:["dishwasher", "shower", "desk", "washing machine"], a:3, vi:"", ex:"Washing machine: máy giặt (để giặt tất đen)."},
+  {u:9, q:"Do you want the ………… up or down in the living room.", o:["curtains", "blinds", "carpet", "rug"], a:1, vi:"", ex:"Blinds: rèm sáo/rèm chớp (có thể kéo lên/xuống)."},
+  {u:9, q:"Turn on this ………… next to the bed if you want to read.", o:["clock", "lamp", "hi-fi", "cooker"], a:1, vi:"", ex:"Lamp: đèn ngủ để đọc sách."},
+  {u:9, q:"It’s a lovely long ……….. for four people.", o:["sofa", "stool", "chair", "desk"], a:0, vi:"", ex:"Sofa: ghế bành dài (đủ cho 4 người ngồi)."},
+  {u:9, q:"Do you spend a lot of time outside in the ………… in the summer.", o:["garage", "garden", "utility room", "hall"], a:1, vi:"", ex:"Garden: khu vườn (không gian ngoài trời)."},
+  {u:9, q:"I think that I can hear your alarm clock in your ………… .", o:["bedroom", "bathroom", "living room", "loft"], a:0, vi:"", ex:"Bedroom: phòng ngủ (nơi để đồng hồ báo thức)."},
+  {u:9, q:"The ………… in our new house is too small for the fridge and the cooker.", o:["utility room", "kitchen", "dining room", "living room"], a:1, vi:"", ex:"Kitchen: nhà bếp (nơi đặt tủ lạnh và bếp nấu)."},
+  {u:9, q:"This ………… is too small to invite so many people to dinner.", o:["living room", "study", "basement", "dining room"], a:3, vi:"", ex:"Dining room: phòng ăn (để mời khách ăn tối)."},
+  {u:9, q:"We’ve got two ………… . One in the bathroom upstairs and another one downstairs.", o:["lofts", "studies", "kitchens", "toilets"], a:3, vi:"", ex:"Toilets: nhà vệ sinh."},
+  {u:9, q:"I …………. all of my money – I still have €20 left.", o:["have spent", "has spent", "haven’t spent", "hasn’t spent"], a:2, vi:"", ex:"Haven't spent: chưa tiêu hết tiền (vì vẫn còn 20 euro)."},
+  {u:9, q:"You …………. a very good time today. You fell over and you lost your phone!", o:["have had", "haven’t had", "has had", "hasn’t had"], a:1, vi:"", ex:"Haven't had a very good time: Bạn đã có một ngày tồi tệ (ngã và mất điện thoại)."},
+  {u:9, q:"The company …………. to my email yet. I wrote to them two weeks ago!", o:["haven’t replied", "have replied", "hasn’t replied", "has replied"], a:2, vi:"", ex:"'The company' (số ít) + hasn't replied."},
+  {u:9, q:"He ………… her a big favour yesterday.", o:["made", "did", "had", "took"], a:1, vi:"", ex:"Do someone a favour: giúp ai đó một việc -> quá khứ: did."},
+  {u:9, q:"She’s ………… your advice to eat less sugar.", o:["brought", "taken", "done", "made"], a:1, vi:"", ex:"Take someone's advice: nghe theo lời khuyên của ai."},
+  {u:9, q:"They are ………… a conversation in the kitchen.", o:["having", "doing", "making", "taking"], a:0, vi:"", ex:"Have a conversation: có một cuộc trò chuyện."},
+  {u:9, q:"The waiter hasn’t ………… us the menu yet.", o:["taken", "made", "done", "brought"], a:3, vi:"", ex:"Bring someone something: mang cho ai cái gì (menu)."},
+  {u:9, q:"You should ………… an appointment to see the doctor.", o:["do", "have", "make", "take"], a:2, vi:"", ex:"Make an appointment: đặt lịch hẹn."},
+  {u:9, q:"We’re just taking ………… supplies on the trek.", o:["basic", "free", "tropical", "sandy"], a:0, vi:"", ex:"Basic supplies: đồ dùng/nguồn cung cấp thiết yếu."},
+  {u:9, q:"I’m best friends with my ………… neighbour.", o:["next-door", "daily", "free", "basic"], a:0, vi:"", ex:"Next-door neighbour: người hàng xóm sát vách."},
+  {u:9, q:"………… life in Alaska is completely different from Europe.", o:["Free", "Daily", "Sandy", "Next-door"], a:1, vi:"", ex:"Daily life: cuộc sống hàng ngày."},
+  {u:9, q:"The ocean is full of ………… fish.", o:["tropical", "free", "sandy", "basic"], a:0, vi:"", ex:"Tropical fish: cá nhiệt đới."},
+  {u:9, q:"My mum is always busy – she never has any ………… time.", o:["basic", "sandy", "free", "tropical"], a:2, vi:"", ex:"Free time: thời gian rảnh rỗi."},
+  {u:9, q:"We’re lucky with the weather! It ………… today.", o:["has rained", "hasn’t rained", "haven’t rained", "have rained"], a:1, vi:"", ex:"It hasn't rained: Trời không mưa (may mắn)."},
+  {u:9, q:"You ………… very friendly to the new boy. He’s upset now!", o:["have been", "has been", "haven’t been", "hasn’t been"], a:2, vi:"", ex:"You haven't been very friendly: Bạn đã không thân thiện (khiến cậu bé buồn)."},
+  {u:9, q:"She ………… us how to make fresh pasta yet.", o:["hasn’t taught", "has taught", "has teach", "hasn’t teach"], a:0, vi:"", ex:"Câu có 'yet' thường dùng hiện tại hoàn thành dạng phủ định (hasn't taught)."},
+  {u:9, q:"She’s ………… a rest in her bedroom.", o:["making", "having", "doing", "taking"], a:1, vi:"", ex:"Have a rest / Take a rest: nghỉ ngơi. Ở đây 'having a rest' là phổ biến."},
+  {u:9, q:"He finds it easier to ………… friends online.", o:["make", "have", "do", "take"], a:0, vi:"", ex:"Make friends: kết bạn."},
+  {u:9, q:"I’m proud of my son because he always ………… his best.", o:["does", "makes", "takes", "has"], a:0, vi:"", ex:"Do one's best: làm hết sức mình."},
+  {u:9, q:"The doctor told me to ………… this medicine every morning.", o:["bring", "make", "do", "take"], a:3, vi:"", ex:"Take medicine: uống thuốc."},
+  {u:9, q:"Can you ………… me my glasses, please? I can’t see a thing!", o:["take", "do", "bring", "make"], a:2, vi:"", ex:"Bring me: mang đến cho tôi."},
+  {u:9, q:"It isn’t a very ………… beach, so it isn’t great for sunbathing.", o:["basic", "sandy", "free", "tropical"], a:1, vi:"", ex:"Sandy beach: bãi biển nhiều cát (phù hợp để tắm nắng)."},
+  {u:9, q:"I hope that our new ………… neighbours are quiet.", o:["next-door", "free", "daily", "basic"], a:0, vi:"", ex:"Next-door neighbours: những người hàng xóm sát vách."},
+  {u:9, q:"He spends all of his ………… time playing football.", o:["free", "basic", "daily", "sandy"], a:0, vi:"", ex:"Free time: thời gian rảnh rỗi."},
+  {u:9, q:"They use a boat to take ………… supplies to the island.", o:["basic", "free", "sandy", "tropical"], a:0, vi:"", ex:"Basic supplies: đồ dùng thiết yếu."},
+  {u:9, q:"Let’s use ………… fruit, like pineapple or mango, in the salad.", o:["free", "tropical", "daily", "basic"], a:1, vi:"", ex:"Tropical fruit: trái cây nhiệt đới (dứa, xoài)."}
+];
+
+// ═══════════════════════════════════════════
+// UI LOGIC
+// ═══════════════════════════════════════════
+function switchTab(mode, btn) {
+  document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  if (mode === 'quiz') {
+    document.getElementById('mode-quiz').style.display = 'block';
+    document.getElementById('statsBar').style.display = 'flex';
+    document.getElementById('mode-verbs').style.display = 'none';
+  } else {
+    document.getElementById('mode-quiz').style.display = 'none';
+    document.getElementById('statsBar').style.display = 'none';
+    document.getElementById('mode-verbs').style.display = 'block';
+  }
+}
+
+// ═══════════════════════════════════════════
+// STATE LOGIC
+// ═══════════════════════════════════════════
+let correct = 0, wrong = 0, answered = 0;
+const total = QUIZ_QUESTIONS.length;
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  const unitNums = [...new Set(QUIZ_QUESTIONS.map(q => q.u))];
+  const unitNames = {
+    6: 'Unit 6: Revision Quiz',
+    7: 'Unit 7: Revision Quiz',
+    8: 'Unit 8: Revision Quiz',
+    9: 'Unit 9: Revision Quiz'
+  };
+  let html = '';
+  let qNum = 0;
+  unitNums.forEach(u => {
+    const qs = QUIZ_QUESTIONS.filter(q => q.u === u);
+    html += `<div class="unit-section"><div class="unit-label"><h2>${unitNames[u] || 'Unit '+u}</h2><hr></div>`;
+    qs.forEach(q => {
+      qNum++;
+      const letters = ['A','B','C','D'];
+      const opts = q.o.map((o,i) => `<button class="opt-btn" onclick="selectOpt(this,${q.a === i},${qNum-1})" data-idx="${i}">
+        <span class="opt-letter">${letters[i]}</span>${o}
+      </button>`).join('');
+      html += `<div class="q-card" id="qcard-${qNum-1}">
+        <div class="q-header"><div class="q-num">${qNum}</div><div class="q-text">${q.q}</div></div>
+        <div class="options">${opts}</div>
+        <div class="result-badge" id="rb-${qNum-1}"></div>
+        <div class="explanation" id="ex-${qNum-1}">
+          ${q.vi ? `<div style="color: var(--gold); margin-bottom: 6px; font-style: italic;">${q.vi}</div>` : ''}
+          ${q.ex}
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  container.innerHTML = html;
+  document.getElementById('statTotal').textContent = total;
+  updateStats();
+}
+
+function selectOpt(btn, isCorrect, qIdx) {
+  const card = document.getElementById('qcard-'+qIdx);
+  const allBtns = card.querySelectorAll('.opt-btn');
+  if (allBtns[0].disabled) return;
+
+  answered++;
+  allBtns.forEach(b => { b.disabled = true; });
+
+  if (isCorrect) {
+    btn.classList.add('correct');
+    correct++;
+    const rb = document.getElementById('rb-'+qIdx);
+    rb.className = 'result-badge ok';
+    rb.textContent = '✅ Chính xác!';
+  } else {
+    btn.classList.add('wrong');
+    wrong++;
+    const qData = QUIZ_QUESTIONS[qIdx];
+    allBtns.forEach((b,i) => { if(i === qData.a) b.classList.add('reveal'); });
+    const rb = document.getElementById('rb-'+qIdx);
+    rb.className = 'result-badge err';
+    rb.textContent = '❌ Sai rồi!';
+  }
+
+  document.getElementById('ex-'+qIdx).classList.add('show');
+  updateStats();
+}
+
+function updateStats() {
+  document.getElementById('statAnswered').textContent = answered;
+  document.getElementById('statCorrect').textContent = correct;
+  document.getElementById('statWrong').textContent = wrong;
+  const pct = total > 0 ? (answered/total)*100 : 0;
+  document.getElementById('progressBar').style.width = pct+'%';
+}
+
+function submitQuiz() {
+  const pct = answered > 0 ? Math.round((correct/answered)*100) : 0;
+  const skipped = total - answered;
+  document.getElementById('scCorrect').textContent = correct;
+  document.getElementById('scWrong').textContent = wrong;
+  document.getElementById('scSkipped').textContent = skipped;
+  document.getElementById('scoreNum').textContent = correct + '/' + total;
+  document.getElementById('scorePct').textContent = pct + '% chính xác';
+  const emojis = pct >= 90 ? '🏆' : pct >= 70 ? '🎉' : pct >= 50 ? '👍' : '💪';
+  document.getElementById('scoreEmoji').textContent = emojis;
+  document.getElementById('scoreSection').style.display = 'block';
+  document.getElementById('scoreSection').scrollIntoView({behavior:'smooth'});
+}
+
+function restartQuiz() {
+  correct = 0; wrong = 0; answered = 0;
+  document.getElementById('scoreSection').style.display = 'none';
+  buildQuiz();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// INIT
+buildQuiz();
+</script>
+</body>
+</html>
